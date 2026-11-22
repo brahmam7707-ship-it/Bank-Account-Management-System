@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bank Account Management System - Academic Project">
+    <title>Bank Account Management System</title>
+
+    <link rel="stylesheet" href="../CSS/style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <script src="../JS/script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- LOGIN AND REGISTRATION -->
+    <section id="authSection" class="auth-section">
+
+        <div class="auth-brand">
+            <div class="brand-logo">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <h1>Bank Account<br>Management System</h1>
+            <p>Smart Banking Management Portal</p>
+        </div>
+
+        <div class="auth-card">
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="loginTab" type="button">
+                    Login
+                </button>
+                <button class="auth-tab" id="registerTab" type="button">
+                    Register
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm" class="auth-form">
+
+                <h2>Welcome Back!</h2>
+                <p>Login to access your banking dashboard.</p>
+
+                <label for="loginEmail">Email Address</label>
+                <input type="email" id="loginEmail"
+                    placeholder="Enter your email" required>
+
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword"
+                    placeholder="Enter your password" required>
+
+                <button type="submit" class="primary-btn">
+                    Login <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" id="showRegister">Register here</a>
+                </p>
+
+            </form>
+
+            <!-- REGISTRATION FORM -->
+            <form id="registerForm" class="auth-form hidden">
+
+                <h2>Create Account</h2>
+                <p>Register for your demo banking account.</p>
+
+                <label for="registerName">Full Name</label>
+                <input type="text" id="registerName"
+                    placeholder="Enter full name" required>
+
+                <label for="registerEmail">Email Address</label>
+                <input type="email" id="registerEmail"
+                    placeholder="Enter email address" required>
+
+                <label for="registerPhone">Mobile Number</label>
+                <input type="tel" id="registerPhone"
+                    placeholder="Enter mobile number" required>
+
+                <label for="registerPassword">Password</label>
+                <input type="password" id="registerPassword"
+                    placeholder="Create password" minlength="6" required>
+
+                <label for="registerAccountType">Account Type</label>
+                <select id="registerAccountType" required>
+                    <option value="Savings">Savings Account</option>
+                    <option value="Current">Current Account</option>
+                </select>
+
+                <button type="submit" class="primary-btn">
+                    Create Account
+                </button>
+
+                <p class="auth-switch">
+                    Already registered?
+                    <a href="#" id="showLogin">Login here</a>
+                </p>
+
+            </form>
+
+            <p id="authMessage" class="message" role="status"></p>
+
+            <p class="demo-note">
+                <i class="fa-solid fa-circle-info"></i>
+                Academic demonstration only. Do not enter real banking credentials.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- MAIN APPLICATION -->
+    <div id="appSection" class="app-section hidden">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-building-columns"></i>
+                <span>Bank Management</span>
+            </div>
+
+            <div class="sidebar-profile">
+                <div class="profile-avatar">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div>
+                    <h3 id="sidebarUserName">Customer</h3>
+                    <p>Bank Customer</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <p class="nav-heading">MAIN MENU</p>
+
+                <button class="nav-link active" data-page="dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </button>
+
+                <button class="nav-link" data-page="accounts">
+                    <i class="fa-solid fa-wallet"></i>
+                    My Accounts
+                </button>
+
+                <p class="nav-heading">BANKING SERVICES</p>
+
+                <button class="nav-link" data-page="deposit">
+                    <i class="fa-solid fa-circle-plus"></i>
+                    Deposit Money
+                </button>
+
+                <button class="nav-link" data-page="withdraw">
+                    <i class="fa-solid fa-circle-minus"></i>
+                    Withdraw Money
+                </button>
+
+                <button class="nav-link" data-page="transfer">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                    Fund Transfer
+                </button>
+
+                <button class="nav-link" data-page="transactions">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    Transactions
+                </button>
+
+                <p class="nav-heading">CUSTOMER SERVICES</p>
+
+                <button class="nav-link" data-page="kyc">
+                    <i class="fa-solid fa-id-card"></i>
+                    KYC Management
+                </button>
+
+                <button class="nav-link" data-page="profile">
+                    <i class="fa-solid fa-user-gear"></i>
+                    My Profile
+                </button>
+
+                <p class="nav-heading">MANAGEMENT</p>
+
+                <button class="nav-link admin-link" data-page="admin">
+                    <i class="fa-solid fa-users-gear"></i>
+                    Admin Dashboard
+                </button>
+
+                <button class="nav-link admin-link" data-page="reports">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Reports
+                </button>
+
+            </nav>
+
+            <button id="logoutButton" class="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button id="menuToggle" class="menu-toggle" type="button"
+                        aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <div>
+                        <h2 id="pageTitle">Dashboard</h2>
+                        <p>Welcome to your banking portal</p>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <span class="demo-badge">DEMO ACCOUNT</span>
+
+                    <div class="topbar-user">
+                        <div class="small-avatar">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <span id="topbarUserName">Customer</span>
+                    </div>
+                </div>
+
+            </header>
+
+
+            <div class="page-container">
+
+                <!-- DASHBOARD PAGE -->
+                <section class="page active" id="dashboardPage">
+
+                    <div class="welcome-banner">
+                        <div>
+                            <p>YOUR BANKING OVERVIEW</p>
+                            <h1>Hello, <span id="welcomeName">Customer</span>!</h1>
+                            <span>Manage your finances with ease.</span>
+                        </div>
+                        <i class="fa-solid fa-building-columns"></i>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card balance-stat">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <p>Total Balance</p>
+                            <h2 id="dashboardBalance">₹0.00</h2>
+                            <span>Available demo balance</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-arrow-down"></i>
+                            </div>
+                            <p>Total Deposits</p>
+                            <h2 id="dashboardDeposits">₹0.00</h2>
+                            <span>Money received</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon red">
+                                <i class="fa-solid fa-arrow-up"></i>
+                            </div>
+                            <p>Total Withdrawals</p>
+                            <h2 id="dashboardWithdrawals">₹0.00</h2>
+                            <span>Money withdrawn</span>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-list"></i>
+                            </div>
+                            <p>Transactions</p>
+                            <h2 id="dashboardTransactions">0</h2>
+                            <span>Total transactions</span>
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-grid">
+
+                        <div class="content-card">
+                            <div class="section-heading">
+                                <h3>Quick Banking Services</h3>
+                                <p>Choose a service to continue</p>
+                            </div>
+
+                            <div class="quick-actions">
+
+                                <button class="quick-action" data-page="deposit">
+                                    <i class="fa-solid fa-circle-plus"></i>
+                                    <span>Deposit</span>
+                                </button>
+
+                                <button class="quick-action" data-page="withdraw">
+                                    <i class="fa-solid fa-circle-minus"></i>
+                                    <span>Withdraw</span>
+                                </button>
+
+                                <button class="quick-action" data-page="transfer">
+                                    <i class="fa-solid fa-money-bill-transfer"></i>
+                                    <span>Transfer</span>
+                                </button>
+
+                                <button class="quick-action" data-page="transactions">
+                                    <i class="fa-solid fa-clock-rotate-left"></i>
+                                    <span>History</span>
+                                </button>
+
+                            </div>
+                        </div>
+
+                        <div class="content-card">
+                            <div class="section-heading">
+                                <h3>Account Overview</h3>
+                            </div>
+
+                            <div class="account-detail">
+                                <span>Account Number</span>
+                                <strong id="dashboardAccountNumber">Not available</strong>
+                            </div>
+
+                            <div class="account-detail">
+                                <span>Account Type</span>
+                                <strong id="dashboardAccountType">Savings</strong>
+                            </div>
+
+                            <div class="account-detail">
+                                <span>IFSC Code</span>
+                                <strong id="dashboardIFSC">Not available</strong>
+                            </div>
+
+                            <div class="account-detail">
+                                <span>KYC Status</span>
+                                <strong id="dashboardKycStatus">Pending</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <h3>Recent Transactions</h3>
+                            <button class="text-btn" data-page="transactions">
+                                View All
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Reference ID</th>
+                                        <th>Type</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dashboardRecentTransactions">
+                                    <tr>
+                                        <td colspan="5">No transactions available.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- ACCOUNTS PAGE -->
+                <section class="page" id="accountsPage">
+
+                    <div class="page-intro">
+                        <h2>My Bank Accounts</h2>
+                        <p>View your savings or current account information.</p>
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <h3>Account Details</h3>
+                        </div>
+
+                        <div class="account-details-grid">
+                            <div class="detail-box">
+                                <span>Account Holder</span>
+                                <strong id="accountHolderName">Customer</strong>
+                            </div>
+
+                            <div class="detail-box">
+                                <span>Account Number</span>
+                                <strong id="accountPageNumber">-</strong>
+                            </div>
+
+                            <div class="detail-box">
+                                <span>Account Type</span>
+                                <strong id="accountPageType">Savings</strong>
+                            </div>
+
+                            <div class="detail-box">
+                                <span>IFSC Code</span>
+                                <strong id="accountPageIFSC">-</strong>
+                            </div>
+
+                            <div class="detail-box">
+                                <span>Branch</span>
+                                <strong>Demo Branch</strong>
+                            </div>
+
+                            <div class="detail-box">
+                                <span>Available Balance</span>
+                                <strong id="accountPageBalance">₹0.00</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <!-- DEPOSIT PAGE -->
+                <section class="page" id="depositPage">
+
+                    <div class="page-intro">
+                        <h2>Deposit Money</h2>
+                        <p>Add money to your demo bank account.</p>
+                    </div>
+
+                    <div class="form-card">
+                        <div class="form-icon green">
+                            <i class="fa-solid fa-circle-plus"></i>
+                        </div>
+
+                        <h3>Deposit Amount</h3>
+
+                        <form id="depositForm">
+
+                            <label for="depositAmount">Amount (₹)</label>
+                            <input type="number" id="depositAmount"
+                                min="1" step="0.01"
+                                placeholder="Enter deposit amount" required>
+
+                            <label for="depositDescription">Description</label>
+                            <input type="text" id="depositDescription"
+                                placeholder="Example: Cash deposit">
+
+                            <button type="submit" class="primary-btn">
+                                Confirm Deposit
+                            </button>
+
+                        </form>
+
+                        <p id="depositMessage" class="message" role="status"></p>
+                    </div>
+
+                </section>
+
+
+                <!-- WITHDRAW PAGE -->
+                <section class="page" id="withdrawPage">
+
+                    <div class="page-intro">
+                        <h2>Withdraw Money</h2>
+                        <p>Withdraw money from your demo account.</p>
+                    </div>
+
+                    <div class="form-card">
+
+                        <div class="form-icon red">
+                            <i class="fa-solid fa-circle-minus"></i>
+                        </div>
+
+                        <h3>Withdrawal Request</h3>
+
+                        <p class="available-balance">
+                            Available Balance:
+                            <strong id="withdrawAvailableBalance">₹0.00</strong>
+                        </p>
+
+                        <form id="withdrawForm">
+
+                            <label for="withdrawAmount">Amount (₹)</label>
+                            <input type="number" id="withdrawAmount"
+                                min="1" step="0.01"
+                                placeholder="Enter withdrawal amount" required>
+
+                            <label for="withdrawDescription">Description</label>
+                            <input type="text" id="withdrawDescription"
+                                placeholder="Example: ATM withdrawal">
+
+                            <button type="submit" class="primary-btn">
+                                Confirm Withdrawal
+                            </button>
+
+                        </form>
+
+                        <p id="withdrawMessage" class="message" role="status"></p>
+                    </div>
+
+                </section>
+
+
+                <!-- TRANSFER PAGE -->
+                <section class="page" id="transferPage">
+
+                    <div class="page-intro">
+                        <h2>Fund Transfer</h2>
+                        <p>Simulate an inter-bank money transfer.</p>
+                    </div>
+
+                    <div class="form-card transfer-card">
+
+                        <div class="form-icon purple">
+                            <i class="fa-solid fa-money-bill-transfer"></i>
+                        </div>
+
+                        <h3>Transfer Details</h3>
+
+                        <form id="transferForm">
+
+                            <label for="beneficiaryName">Beneficiary Name</label>
+                            <input type="text" id="beneficiaryName"
+                                placeholder="Enter beneficiary name" required>
+
+                            <label for="beneficiaryAccount">Beneficiary Account Number</label>
+                            <input type="text" id="beneficiaryAccount"
+                                placeholder="Enter demo account number" required>
+
+                            <label for="beneficiaryIFSC">Beneficiary IFSC Code</label>
+                            <input type="text" id="beneficiaryIFSC"
+                                placeholder="Example: DEMO0001234" required>
+
+                            <label for="transferMethod">Transfer Method</label>
+                            <select id="transferMethod" required>
+                                <option value="NEFT">NEFT</option>
+                                <option value="RTGS">RTGS</option>
+                                <option value="IMPS">IMPS</option>
+                            </select>
+
+                            <label for="transferAmount">Transfer Amount (₹)</label>
+                            <input type="number" id="transferAmount"
+                                min="1" step="0.01"
+                                placeholder="Enter amount" required>
+
+                            <label for="transferRemarks">Remarks</label>
+                            <input type="text" id="transferRemarks"
+                                placeholder="Optional remarks">
+
+                            <button type="submit" class="primary-btn">
+                                Confirm Transfer
+                            </button>
+
+                        </form>
+
+                        <p id="transferMessage" class="message" role="status"></p>
+                    </div>
+
+                </section>
+
+
+                <!-- TRANSACTIONS PAGE -->
+                <section class="page" id="transactionsPage">
+
+                    <div class="page-intro">
+                        <h2>Transaction History</h2>
+                        <p>Search and view your account transactions.</p>
+                    </div>
+
+                    <div class="content-card">
+
+                        <div class="filter-bar">
+
+                            <input type="search" id="transactionSearch"
+                                placeholder="Search transactions...">
+
+                            <select id="transactionFilter">
+                                <option value="All">All Transactions</option>
+                                <option value="Deposit">Deposits</option>
+                                <option value="Withdrawal">Withdrawals</option>
+                                <option value="Transfer">Transfers</option>
+                            </select>
+
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Description</th>
+                                        <th>Reference ID</th>
+                                        <th>Type</th>
+                                        <th>Method</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionTable">
+                                    <tr>
+                                        <td colspan="6">No transactions available.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- KYC PAGE -->
+                <section class="page" id="kycPage">
+
+                    <div class="page-intro">
+                        <h2>KYC Management</h2>
+                        <p>Submit sample information for your demo KYC record.</p>
+                    </div>
+
+                    <div class="form-card">
+
+                        <div class="form-icon purple">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+
+                        <h3>KYC Details</h3>
+
+                        <div class="kyc-status-box">
+                            KYC Status:
+                            <strong id="kycStatus">Not Submitted</strong>
+                        </div>
+
+                        <form id="kycForm">
+
+                            <label for="kycName">Full Name</label>
+                            <input type="text" id="kycName"
+                                placeholder="Enter name" required>
+
+                            <label for="kycDocumentType">Document Type</label>
+                            <select id="kycDocumentType" required>
+                                <option value="">Select document</option>
+                                <option value="PAN">PAN (Demo)</option>
+                                <option value="Aadhaar">Aadhaar (Demo)</option>
+                            </select>
+
+                            <label for="kycDocumentNumber">Document Reference</label>
+                            <input type="text" id="kycDocumentNumber"
+                                placeholder="Enter a fictional demo reference" required>
+
+                            <button type="submit" class="primary-btn">
+                                Submit KYC
+                            </button>
+
+                        </form>
+
+                        <p id="kycMessage" class="message" role="status"></p>
+
+                        <p class="demo-note">
+                            Use fictional information only. Never enter real PAN or Aadhaar details.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROFILE PAGE -->
+                <section class="page" id="profilePage">
+
+                    <div class="page-intro">
+                        <h2>My Profile</h2>
+                        <p>View and update your demo customer details.</p>
+                    </div>
+
+                    <div class="form-card">
+
+                        <div class="form-icon">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+
+                        <h3>Personal Information</h3>
+
+                        <form id="profileForm">
+
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" required>
+
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" required>
+
+                            <label for="profilePhone">Mobile Number</label>
+                            <input type="tel" id="profilePhone" required>
+
+                            <button type="submit" class="primary-btn">
+                                Update Profile
+                            </button>
+
+                        </form>
+
+                        <p id="profileMessage" class="message" role="status"></p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ADMIN DASHBOARD -->
+                <section class="page" id="adminPage">
+
+                    <div class="page-intro">
+                        <h2>Admin Dashboard</h2>
+                        <p>View demo customer and account information.</p>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <p>Total Customers</p>
+                            <h2 id="adminCustomers">0</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon green">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <p>Total Demo Balance</p>
+                            <h2 id="adminBalance">₹0.00</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon purple">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                            <p>Total Transactions</p>
+                            <h2 id="adminTransactions">0</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="content-card">
+
+                        <div class="section-heading">
+                            <h3>Customer Directory</h3>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Customer Name</th>
+                                        <th>Email</th>
+                                        <th>Account Number</th>
+                                        <th>Account Type</th>
+                                        <th>Balance</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminCustomerTable">
+                                    <tr>
+                                        <td colspan="5">No customer records.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                    <p id="adminMessage" class="message" role="status"></p>
+
+                </section>
+
+
+                <!-- REPORTS PAGE -->
+                <section class="page" id="reportsPage">
+
+                    <div class="page-intro">
+                        <h2>Banking Reports</h2>
+                        <p>Review your demo account financial summaries.</p>
+                    </div>
+
+                    <div class="stats-grid">
+
+                        <div class="stat-card">
+                            <p>Total Deposits</p>
+                            <h2 id="reportDeposits">₹0.00</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Total Withdrawals</p>
+                            <h2 id="reportWithdrawals">₹0.00</h2>
+                        </div>
+
+                        <div class="stat-card">
+                            <p>Total Transfers</p>
+                            <h2 id="reportTransfers">₹0.00</h2>
+                        </div>
+
+                    </div>
+
+                    <div class="content-card">
+                        <div class="section-heading">
+                            <h3>Transaction Report</h3>
+
+                            <button type="button" id="exportReport"
+                                class="primary-btn small-btn">
+                                <i class="fa-solid fa-download"></i>
+                                Export CSV
+                            </button>
+                        </div>
+
+                        <div class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Transaction Type</th>
+                                        <th>Number of Transactions</th>
+                                        <th>Total Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportTable">
+                                    <tr>
+                                        <td colspan="3">No report available.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <footer class="app-footer">
+                <p>Bank Account Management System © 2026</p>
+                <p>Academic Project | Simulated Banking Application</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
